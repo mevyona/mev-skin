@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mev - Skin</title>
+    <style>
+        html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+        /* The four menus (face, barber, clothing, tattoo) stay loaded; only the active one is shown. */
+        iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; visibility: hidden; pointer-events: none; }
+        iframe.on { visibility: visible; pointer-events: auto; }
+    </style>
+</head>
+<body>
+    <iframe id="face" src="face/index.html" allowtransparency="true"></iframe>
+    <iframe id="barber" src="barber/index.html" allowtransparency="true"></iframe>
+    <iframe id="clothing" src="clothing/index.html" allowtransparency="true"></iframe>
+    <iframe id="tattoo" src="tattoo/index.html" allowtransparency="true"></iframe>
+    <script>
+        // Shell page for the face editor and the three shops. Game messages carry their target module
+        // (none = face editor); each page sends its callbacks through nuiPost.
+        const resource = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'mev_skin';
+        const frames = {};
+        document.querySelectorAll('iframe').forEach((frame) => { frames[frame.id] = frame; });
+        const ready = {};
+        const queue = {};
+
+        // Shows one page and hides the others in the same frame, so a tab change never shows two menus or a blank
+        // screen. Called once the new page reports 'shown'.
+        function reveal(name) {
+            for (const [key, frame] of Object.entries(frames)) frame.classList.toggle('on', key === name);
+            try { frames[name].contentWindow.focus(); } catch (e) { /* not loaded */ }
+        }
+
+        window.nuiPost = (endpoint, data) => {
+            const name = endpoint.includes(':') ? endpoint.slice(0, endpoint.indexOf(':')) : 'face';
+            const action = endpoint.includes(':') ? endpoint.slice(endpoint.indexOf(':') + 1) : endpoint;
+            if (action === 'shown') reveal(name);
+            return fetch(`https://${resource}/${endpoint}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+                body: JSON.stringify(data || {}),
+            }).then((response) => response.json()).catch(() => null);
+        };
+
+        // Messages that arrive before their page has loaded are queued.
+        Object.entries(frames).forEach(([name, frame]) => {
+            queue[name] = [];
+            frame.addEventListener('load', () => {
+                ready[name] = true;
+                queue[name].forEach((msg) => frame.contentWindow.postMessage(msg, '*'));
+                queue[name] = [];
+            });
+        });
+
+        window.addEventListener('message', (event) => {
+            const data = event.data;
+            if (!data || typeof data !== 'object' || !data.action) return;
+            const name = frames[data.module] ? data.module : 'face';
+            if (ready[name]) frames[name].contentWindow.postMessage(data, '*');
+            else queue[name].push(data);
+        });
+    </script>
+</body>
+</html>
