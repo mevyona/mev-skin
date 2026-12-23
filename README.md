@@ -39,10 +39,7 @@ Créateur de personnage (`/skin`) et boutiques **coiffeur**, **vêtements** et *
 
 Dépendances :
 - aucune ressource n'est obligatoire ;
-- `reborn_admin` est utilisé s'il est présent : permission `reborn.admin`, outil `/zone` pour dessiner les zones de boutique, bouton de redémarrage de la ressource ;
-- un chat compatible `chat:addMessage` affiche les messages de la commande.
 
-> Les anciennes ressources `mev_barber`, `mev_clothing` et `mev_tattoo` ne doivent **pas** être démarrées : ce sont maintenant des modules internes de `mev_skin`.
 
 ---
 
