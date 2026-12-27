@@ -37,9 +37,7 @@ Créateur de personnage (`/skin`) et boutiques **coiffeur**, **vêtements** et *
 3. Donne `reborn.admin` aux admins (voir [Permissions](#permissions)).
 4. Redémarre le serveur **et reconnecte-toi** : les fichiers NUI et les modèles streamés ne se rechargent pas pour un client déjà connecté.
 
-Dépendances :
-- aucune ressource n'est obligatoire ;
-
+Dépendances : aucune ressource n'est obligatoire.
 
 ---
 
