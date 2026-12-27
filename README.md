@@ -234,6 +234,7 @@ Pour voir le style, un élément de chaque catégorie est actuellement marqué c
 | Apparence : intensité | **← / →**. |
 | Visage : couleur des yeux | **↑ / ↓**. |
 | Quitter | **Échap** (avec confirmation). **Entrée** valide une fenêtre de confirmation. |
+| Revenir à l'article sélectionné | Petit bouton fléché, en haut de la liste quand l'article est au-dessus et en bas quand il est en dessous (vêtements, coiffeur, tatoueur, visages des parents et apparence). Il apparaît quand la carte sélectionnée sort de la zone visible, la flèche indique dans quelle direction elle se trouve, et un clic fait défiler la liste jusqu'à elle. Avec plusieurs tatouages essayés, il n'apparaît que si aucun n'est visible, et vise alors le plus proche. |
 | Favori (coiffeur) | Clic droit sur une vignette. |
 | Largeur du panneau | Glisser la poignée (3 à 6 colonnes). Un simple clic masque ou affiche le panneau. |
 | Lumière sur le personnage | Bouton de la barre d'outils, en `/skin` seulement. Elle est dessinée localement : les autres joueurs ne la voient pas. |
@@ -372,6 +373,7 @@ mev_skin/
 └─ html/
    ├─ index.html      page unique qui contient les 4 menus (iframes)
    ├─ face/  barber/  clothing/  tattoo/   (index.html, app.js, style.css, img/)
+   └─ shared/      bouton « Revenir à l'article sélectionné », commun aux 4 menus
 ```
 
 Chaque module tourne dans son propre environnement Lua, sous son nom de module (`mev_barber`, `mev_clothing`, `mev_tattoo`) :

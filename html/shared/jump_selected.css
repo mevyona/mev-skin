@@ -1,0 +1,30 @@
+/* "Jump to selected item" pill, placed by jump_selected.js at the top centre of the list (selection above)
+   or at the bottom centre (selection below, class .below). */
+.jump-selected {
+    position: absolute; z-index: 5;
+    display: grid; place-items: center;
+    width: 52px; height: 30px; padding: 0; border-radius: 15px;
+    background: rgba(27, 27, 27, 0.94); border: 1px solid var(--amber); color: var(--amber-light);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate(-50%, -8px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s, background 0.15s;
+}
+.jump-selected.below { transform: translate(-50%, calc(-100% + 8px)); }
+.jump-selected.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+.jump-selected.below.visible { transform: translate(-50%, -100%); }
+.jump-selected:hover { background: #33291a; }
+.jump-selected svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.jump-selected.below svg { transform: rotate(180deg); }
+.jump-selected::after {
+    content: attr(data-tip);
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 6px 10px; border-radius: 9px;
+    background: #1b1b1b; border: 1px solid var(--line);
+    color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+}
+.jump-selected.below::after { top: auto; bottom: calc(100% + 8px); }
+.jump-selected:hover::after { opacity: 1; transform: translate(-50%, 0); }

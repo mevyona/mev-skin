@@ -640,3 +640,5 @@ $('#reset-char').onclick = () => askResetCharacter((res) => {
     renderTabs();
     renderTotal();
 });
+
+setupJumpToSelected($('.grid-wrap'));

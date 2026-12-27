@@ -1153,3 +1153,5 @@ $('#reset-char').onclick = () => askResetCharacter((res) => {
     refreshSelection();
     renderGrid();
 });
+
+setupJumpToSelected($('.grid-wrap'));

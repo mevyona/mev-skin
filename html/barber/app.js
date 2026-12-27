@@ -782,3 +782,5 @@ function askResetCharacter(after) {
     });
 }
 $('#reset-char').onclick = () => askResetCharacter((response) => { if (response.look) state.look = response.look; renderAll(); });
+
+setupJumpToSelected($('.grid-wrap'));

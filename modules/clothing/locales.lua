@@ -47,6 +47,7 @@ Locales.en = {
     new_item = 'New',
     collapse = 'Drag to resize, click to hide',
     pay = 'Pay {amount}',
+    jump_selected = 'Back to the selected item',
 
     group_top = 'Top',
     group_down = 'Bottom',
@@ -116,6 +117,7 @@ Locales.fr = {
     new_item = 'Nouveau',
     collapse = 'Glisser pour agrandir ou réduire, cliquer pour masquer',
     pay = 'Payer {amount}',
+    jump_selected = 'Revenir à l\'article sélectionné',
 
     group_top = 'Haut',
     group_down = 'Bas',

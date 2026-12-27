@@ -43,6 +43,8 @@ files {
     'modules/tattoo/client.lua',
 
     'html/index.html',
+    'html/shared/jump_selected.js',
+    'html/shared/jump_selected.css',
 
     -- Character creator (/skin): identity, heritage, face and appearance.
     'html/face/index.html',

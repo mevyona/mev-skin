@@ -43,6 +43,7 @@ Locales.fr = {
     buy_title = 'Confirmer',
     back = 'Retour',
     pay = 'Payer {amount}',
+    jump_selected = 'Revenir à l\'article sélectionné',
     line_add = '{zone} n°{n}',
     line_remove = 'Retrait {zone} n°{n}',
     new_item = 'Nouveau',

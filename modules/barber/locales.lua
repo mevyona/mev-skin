@@ -34,6 +34,7 @@ Locales.fr = {
     buy_title = 'Confirmer',
     back = 'Retour',
     pay = 'Payer {amount}',
+    jump_selected = 'Revenir à l\'article sélectionné',
     collapse = 'Glisser pour agrandir ou réduire, cliquer pour masquer',
     current = 'Actuel',
     none = 'Aucune',

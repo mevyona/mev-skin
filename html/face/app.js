@@ -1230,3 +1230,5 @@ function askResetCharacter(onDone) {
     });
 }
 $('#reset-char').onclick = () => askResetCharacter((result) => { if (result.face) { state.face = normaliseFace(result.face); render(); } });
+
+setupJumpToSelected($('#grid-wrap'));
