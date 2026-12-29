@@ -29,7 +29,7 @@ Config.HiddenHair = {
 
 -- Pictures: served by this server and cached by each player.
 Config.Images = {
-    cacheVersion = 1,
+    cacheVersion = 2,
 }
 
 -- Shops: blip position and optional zone ({ radius = 4.0 } or a polygon drawn with /zone).

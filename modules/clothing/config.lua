@@ -79,7 +79,7 @@ end
 -- Pictures made with Mev Render, served by this server and cached by each player.
 -- Raise cacheVersion to make clients re-download them.
 Config.Images = {
-    cacheVersion = 6,
+    cacheVersion = 7,
 }
 
 -- Shop categories. kind: 'component' or 'prop'; id: game component / prop slot; price: default price;
