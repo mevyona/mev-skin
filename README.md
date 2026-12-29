@@ -232,6 +232,7 @@ Pour voir le style, un élément de chaque catégorie est actuellement marqué c
 | Apparence : intensité | **← / →**. |
 | Visage : couleur des yeux | **↑ / ↓**. |
 | Quitter | **Échap** (avec confirmation). **Entrée** valide une fenêtre de confirmation. |
+| Ordre des listes | Du plus grand numéro (les ajouts les plus récents) au plus petit, dans les vêtements comme au coiffeur (coupes, barbes, sourcils, maquillage…). Les cartes « Rasé » et « Aucun » restent en tête. |
 | Revenir à l'article sélectionné | Petit bouton fléché, en haut de la liste quand l'article est au-dessus et en bas quand il est en dessous (vêtements, coiffeur, tatoueur, visages des parents et apparence). Il apparaît quand la carte sélectionnée sort de la zone visible, la flèche indique dans quelle direction elle se trouve, et un clic fait défiler la liste jusqu'à elle. Avec plusieurs tatouages essayés, il n'apparaît que si aucun n'est visible, et vise alors le plus proche. |
 | Favori (coiffeur) | Clic droit sur une vignette. |
 | Largeur du panneau | Glisser la poignée (3 à 6 colonnes). Un simple clic masque ou affiche le panneau. |

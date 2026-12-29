@@ -323,7 +323,10 @@ function renderGrid() {
     $('.search').style.display = hasGrid ? '' : 'none';
     grid.classList.remove('tiles');
     applyColumns();
+    // Newest items first: highest number at the top, like the clothing shop. Removal cards stay first.
+    items = [...items].sort((first, second) => second - first);
     if (cat.key === 'hair') {
+        if (items.includes(0)) items = [0, ...items.filter((itemNumber) => itemNumber !== 0)];
         grid.innerHTML = items.map(hairCard).join('');
     } else if (cat.overlay) {
         const none = state.search || state.favOnly || state.newOnly ? '' : overlayCard(cat.key, 255);
